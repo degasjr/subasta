@@ -1,0 +1,105 @@
+<odoo>
+
+    <record id="subasta_form_view" model="ir.ui.view">
+        <field name="name">subasta.subasta.form</field>
+        <field name="model">subasta.subasta</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button string="Programar"
+                            type="object"
+                            name="action_schedule"
+                            class="btn-primary"
+                            invisible="state != 'Borrador'"/>
+                    <button string="Iniciar"
+                            type="object"
+                            name="action_start"
+                            class="btn-secondary"
+                            invisible="state != 'Programado'"/>
+                    <button string="Finalizar"
+                            type="object"
+                            name="action_end"
+                            class="btn-danger"
+                            invisible="state != 'Activo'"/>
+                </header>
+                <sheet>
+                    <field name="active" invisible="1"/>
+                    <field name="state" invisible="1"/>
+                    <widget name="web_ribbon" title="Programado" bg_color="bg-warning" invisible="not active or state != 'Programado'"/>
+                    <widget name="web_ribbon" title="Activo" bg_color="bg-success" invisible="not active or state != 'Activo'"/>
+                    <widget name="web_ribbon" title="Finalizado" bg_color="bg-info" invisible="not active or state != 'Finalizado'"/>
+                    <widget name="web_ribbon" title="Cancelado" bg_color="bg-danger" invisible="not active or state != 'Cancelado'"/>
+                    <widget name="web_ribbon" title="Archivado" bg_color="bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" required="1"
+                                placeholder="Nombre de la subasta"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="product_id"
+                            required="1"
+                            options='{"no_open": True, "no_create": True}'
+                            placeholder="Indique el producto a subastar"/>
+                        <field name="monto_inicial" required="1"/>
+                        <field name="inicio" required="1" placeholder="dd/mm/aaaa"/>
+                        <field name="cierre" required="1" placeholder="dd/mm/aaaa"/>
+                        <field name="extender"/>
+                        <field name="extender_minutos" invisible="not extender"/>
+                        <field name="precio_actual" readonly="1"/>
+                        <field name="ganador_id" readonly="1"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Ofertas" invisible="not oferta_ids">
+                            <field name="oferta_ids" nolabel="1" readonly="1"/>
+                        </page>
+                        <page string="Descripción">
+                            <field name="notas" nolabel="1" placeholder="Descripción, notas, observaciones..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter reload_on_follower="True"/>
+            </form>
+        </field>
+    </record>
+
+    <record id="subasta_list_view" model="ir.ui.view">
+        <field name="name">subasta.subasta.list</field>
+        <field name="model">subasta.subasta</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="inicio"/>
+                <field name="cierre"/>
+                <field name="precio_actual"/>
+                <field name="state" widget="badge"
+                    decoration-muted="state == 'Borrador'"
+                    decoration-info="state == 'Finalizado'"
+                    decoration-warning="state == 'Programado'"
+                    decoration-danger="state == 'Cancelado'"
+                    decoration-success="state == 'Activo'"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="create_date" string="Fecha de creación" widget="remaining_days" optional="hide"/>
+                <field name="create_uid" string="Creado por" widget="many2one_avatar_user" optional="hide"/>
+                <field name="write_date" string="Fecha de modificación" widget="remaining_days" optional="hide"/>
+                <field name="write_uid" string="Última modificación por" widget="many2one_avatar_user" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="subasta_act" model="ir.actions.act_window">
+        <field name="name">Subastas</field>
+        <field name="res_model">subasta.subasta</field>
+        <field name="view_mode">list,form</field>
+        <field name="limit">50</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">
+                No hay nada aquí
+            </p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,70 @@
+<odoo>
+
+    <record id="oferta_form_view" model="ir.ui.view">
+        <field name="name">subasta.oferta.form</field>
+        <field name="model">subasta.oferta</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="active" invisible="1"/>
+                    <widget name="web_ribbon" title="Archivado" bg_color="bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="fecha" required="1" placeholder="dd/mm/aaaa"/>
+                        <field name="subasta_id"
+                            required="1"
+                            options='{"no_open": True, "no_create": True}'
+                            placeholder="Indique la subasta donde quiere ofertar"/>
+                        <field name="partner_id"
+                            required="1"
+                            options='{"no_open": True, "no_create": True}'
+                            placeholder="El usuario que hace la oferta"/>
+                        <field name="monto" required="1"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Notas">
+                            <field name="notas" nolabel="1" placeholder="Notas, observaciones..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="oferta_list_view" model="ir.ui.view">
+        <field name="name">subasta.oferta.list</field>
+        <field name="model">subasta.oferta</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="fecha" widget="remaining_days"/>
+                <field name="subasta_id"/>
+                <field name="partner_id"/>
+                <field name="monto" string="Oferta"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="create_date" string="Fecha de creación" widget="remaining_days" optional="hide"/>
+                <field name="create_uid" string="Creado por" widget="many2one_avatar_user" optional="hide"/>
+                <field name="write_date" string="Fecha de modificación" widget="remaining_days" optional="hide"/>
+                <field name="write_uid" string="Última modificación por" widget="many2one_avatar_user" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="oferta_act" model="ir.actions.act_window">
+        <field name="name">Ofertas</field>
+        <field name="res_model">subasta.oferta</field>
+        <field name="view_mode">list,form</field>
+        <field name="limit">50</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">
+                No hay nada aquí
+            </p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,21 @@
+<odoo>
+
+    <record id="mt_subasta_start" model="mail.message.subtype">
+        <field name="name">Inicio de subasta</field>
+        <field name="description">Notifica cuando la subasta empieza</field>
+        <field name="default" eval="True"/>
+    </record>
+
+    <record id="mt_subasta_bid" model="mail.message.subtype">
+        <field name="name">Oferta realizada</field>
+        <field name="description">Notifica de nueva oferta</field>
+        <field name="default" eval="True"/>
+    </record>
+    
+    <record id="mt_subasta_end" model="mail.message.subtype">
+        <field name="name">Fin de subasta</field>
+        <field name="description">Notifica cuando la subasta termina</field>
+        <field name="default" eval="True"/>
+    </record>
+
+</odoo>

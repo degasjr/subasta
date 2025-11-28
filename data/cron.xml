@@ -1,0 +1,21 @@
+<odoo>
+
+    <record id="ir_cron_subasta_start" model="ir.cron">
+        <field name="name">Inicia subastas programadas</field>
+        <field name="model_id" ref="model_subasta_subasta"/>
+        <field name="state">code</field>
+        <field name="code">model.search([('state','=','Programado'), ('inicio','&lt;=', fields.Datetime.now())]).action_start()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+    </record>
+    
+    <record id="ir_cron_subasta_end" model="ir.cron">
+        <field name="name">Finaliza subastas activas</field>
+        <field name="model_id" ref="model_subasta_subasta"/>
+        <field name="state">code</field>
+        <field name="code">model.search([('state','=','Activo'), ('cierre','&lt;=', fields.Datetime.now())]).action_end()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+    </record>
+
+</odoo>

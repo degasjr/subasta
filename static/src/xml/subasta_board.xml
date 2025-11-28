@@ -1,0 +1,14 @@
+<templates id="subasta_board" xml:space="preserve">
+    <t t-name="subasta_website_sale.subasta_board">
+        <div class="o_subasta_board">
+            <h4>Pujas en tiempo real</h4>
+            <ul id="o_bid_list" class="list-group">
+                <!-- El JS se encargará de refrescar este contenido -->
+            </ul>
+            <div class="o_current_price">
+                <strong>Precio actual:</strong>
+                <span id="o_current_price">0.00</span>
+            </div>
+        </div>
+    </t>
+</templates>

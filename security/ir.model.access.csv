@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_subasta_user,access_subasta_user,model_subasta_subasta,base.group_user,1,1,1,1
+access_oferta_user,access_oferta_user,model_subasta_oferta,base.group_user,1,1,1,1
+access_subasta_portal,access_subasta_portal,model_subasta_subasta,base.group_portal,1,0,0,0
+access_oferta_portal,access_oferta_portal,model_subasta_oferta,base.group_portal,1,0,1,0

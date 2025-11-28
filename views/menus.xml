@@ -1,0 +1,34 @@
+<odoo>
+
+    <!-- Top menu -->
+    <menuitem
+      id="subasta_topmenu"
+      name="Subastas"
+      web_icon="subasta,static/description/icon.png"
+      sequence="90"/>
+
+    <!-- Subastas -->
+    <menuitem
+      id="subasta_menu"
+      name="Subastas"
+      parent="subasta_topmenu"
+      action="subasta_act"
+      sequence="0"/>
+
+    <!-- Ofertas -->
+    <menuitem
+      id="oferta_menu"
+      name="Ofertas"
+      parent="subasta_topmenu"
+      action="oferta_act"
+      sequence="1"/>
+    
+    <!-- Pagos -->
+    <menuitem
+      id="pago_menu"
+      name="Pagos"
+      parent="subasta_topmenu"
+      action="pago_act"
+      sequence="2"/>
+
+</odoo>

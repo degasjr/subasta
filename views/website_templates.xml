@@ -1,0 +1,93 @@
+<odoo>
+
+    <template id="subastas_list" name="Lista de subastas" inherit_id="website.layout">
+        <xpath expr="//main" position="inside">
+            <section class="o_container">
+                <h2>Subastas</h2>
+                <t t-foreach="subastas" t-as="a">
+                    <div class="card my-2">
+                        <div class="card-body">
+                            <h4><t t-out="a.name"/></h4>
+                            <p><strong>Producto:</strong> <t t-out="a.product_id.display_name"/></p>
+                            <p><strong>Inicia:</strong> <t t-out="a.inicio"/></p>
+                            <p><strong>Termina:</strong> <t t-out="a.cierre"/></p>
+                            <p><strong>Precio actual:</strong> <t t-out="a.precio_actual"/></p>
+                            <a t-att-href="'/shop/subasta/%s' % a.id" class="btn btn-primary">Ver</a>
+                        </div>
+                    </div>
+                </t>
+            </section>
+        </xpath>
+    </template>
+
+    <template id="subasta_detail" name="Detalle de subasta" inherit_id="website.layout">
+        <xpath expr="//main" position="inside">
+            <section class="o_container" id="o_subasta_board" t-att-data-subasta-id="subasta.id">
+                <h2><t t-out="subasta.name"/></h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        <img t-att-src="website.image_url(subasta.product_id, 'image_1920')" class="img-fluid"/>
+                        <p><strong>Precio actual:</strong> <span id="o_precio_actual"><t t-out="subasta.precio_actual"/></span></p>
+                        <p><strong>Líder:</strong> <t t-out="subasta.ganador_id.display_name or '—'"/></p>
+                        <p><strong>Termina:</strong> <t t-out="subasta.cierre"/></p>
+                    </div>
+                    <div class="col-md-6">
+                        <t t-if="request.env.user._is_public()">
+                            <div class="alert alert-warning">Debes iniciar sesión para pujar.</div>
+                        </t>
+                        <t t-if="not request.env.user._is_public()">
+                            <form id="o_bid_form">
+                                <div class="mb-2">
+                                    <label>Monto a ofertar</label>
+                                    <input type="number" step="0.01" min="0" class="form-control" id="o_monto_oferta"/>
+                                </div>
+                                <button type="submit" class="btn btn-success">Pujar</button>
+                            </form>
+                        </t>
+                        <hr/>
+                        <h4>Pujas en tiempo real</h4>
+                        <ul id="o_bid_list" class="list-group">
+                            <t t-foreach="sorted(subasta.oferta_ids, key=lambda b: b.monto, reverse=True)" t-as="b">
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span><t t-out="b.partner_id.display_name"/></span>
+                                    <span><strong><t t-out="b.monto"/></strong></span>
+                                    <span><small><t t-out="b.fecha"/></small></span>
+                                </li>
+                            </t>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            <script type="text/javascript" src="/subasta/static/src/js/subasta_detail.js"></script>
+        </xpath>
+    </template>
+
+    <template id="subasta_payment_verification" name="Verificación de pagos" inherit_id="website.layout">
+        <xpath expr="//main" position="inside">
+            <section class="o_container">
+                <h2>Verificación de pago</h2>
+                <t t-if="verification.state == 'Pendiente' or verification.state == 'Enviado'">
+                    <form id="o_payment_form" enctype="multipart/form-data" method="post"
+                          t-att-action="'/shop/subasta/%s/payment' % verification.subasta_id.id">
+                        <div class="mb-2">
+                            <label>Referencia de pago</label>
+                            <input type="text" name="referencia" class="form-control" required="required"/>
+                        </div>
+                        <div class="mb-2">
+                            <label>Captura de pantalla</label>
+                            <input type="file" name="captura" class="form-control" required="required"/>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enviar</button>
+                    </form>
+                </t>
+                <t t-if="verification.state == 'Verificado'">
+                    <div class="alert alert-success">Pago verificado por el vendedor.</div>
+                </t>
+                <t t-if="verification.state == 'Rechazado'">
+                    <div class="alert alert-danger">Pago rechazado. Contacta al vendedor.</div>
+                </t>
+            </section>
+        </xpath>
+    </template>
+
+</odoo>
